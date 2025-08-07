@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Aulia</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', sans-serif;
+      background: linear-gradient(#87CEEB);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      width: 320px;
+      text-align: center;
+    }
+
+    /* Judul di atas kalkulator */
+    .title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #2d3436;
+    }
+
+    .display {
+      background: #dfe6e9;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      text-align: right;
+      overflow-x: auto;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      background: #74b9ff;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #0984e3;
+    }
+
+    .equal {
+      grid-column: span 2;
+      background: #55efc4;
+      color: #2d3436;
+    }
+
+    .equal:hover {
+      background: #00b894;
+    }
+
+    .clear {
+      background: #ff7675;
+    }
+
+    .clear:hover {
+      background: #d63031;
+    }
+
+    .joke {
+      margin-top: 15px;
+      font-style: italic;
+      color: #636e72;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <!-- Nama kalkulator -->
+    <div class="title">Kalkulator Aulia</div>
+
+    <!-- Layar -->
+    <div class="display" id="display">0</div>
+
+    <!-- Tombol -->
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button onclick="appendValue('(')">(</button>
+      <button onclick="appendValue(')')">)</button>
+      <button onclick="appendValue('/')">÷</button>
+
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="appendValue('*')">×</button>
+
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('-')">−</button>
+
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="appendValue('+')">+</button>
+
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+    <!-- Jokes akan muncul di sini -->
+    <div class="joke" id="jokeArea">Siap menghitung... atau bercanda 😎</div>
+  </div>
+
+  <script>
+    const display = document.getElementById("display");
+    const jokeArea = document.getElementById("jokeArea");
+
+    // Kumpulan jokes lucu
+    const jokes = [
+      "404: Jawaban tidak ditemukan.",
+      "Hasilnya: rahasia alam semesta.",
+      "Coba tanya Google aja deh.",
+      "Kalkulatornya capek, suruh istirahat dulu.",
+      "Hasilnya... ah masa kamu nggak bisa hitung sendiri?",
+      "Ssst... itu jawaban Ujian Nasional 2030!",
+      "Hasilnya = kamu dan aku ❤️",
+      "Hmm... 2+2 = 22 (eh?)",
+      "Hitungan ini disponsori oleh kopi.",
+      "Jawabanmu ada di hati, bukan di layar ini."
+    ];
+
+    // Tambah angka/operator ke tampilan
+    function appendValue(value) {
+      if (display.innerText === "0" || display.innerText === "Error") {
+        display.innerText = value;
+      } else {
+        display.innerText += value;
+      }
+      jokeArea.innerText = "Sedang menghitung...";
+    }
+
+    // Bersihkan tampilan
+    function clearDisplay() {
+      display.innerText = "0";
+      jokeArea.innerText = "Bersih! Sekarang coba lagi.";
+    }
+
+    // Fungsi hitung
+    function calculate() {
+      try {
+        // 30% kemungkinan akan keluar joke
+        if (Math.random() < 0.3) {
+          const randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
+          display.innerText = "🤡";
+          jokeArea.innerText = randomJoke;
+        } else {
+          const result = eval(display.innerText);
+          display.innerText = result;
+          jokeArea.innerText = "Cerdas juga kamu 😎";
+        }
+      } catch {
+        display.innerText = "Error";
+        jokeArea.innerText = "Wah, salah ketik tuh!";
+      }
+    }
+  </script>
+
+</body>
+</html>
